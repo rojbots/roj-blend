@@ -1,119 +1,81 @@
-<div align="center" dir="rtl">
+<div align="center">
 
 # ROJ Blend
 
-**تطبيق Android أصلي لعرض وتشغيل مشاهد ونماذج Blender (`.blend`) مباشرةً على الهاتف**
+**Native Android 3D Viewer & Interactive Scene Studio for Blender (`.blend`) & Multi-Format 3D Assets**
 
-[![الإصدار](https://img.shields.io/badge/الإصدار-v1.0.0%20(نسخة%20أولية)-F97316?style=for-the-badge)](https://github.com/rojbots/roj-blend/releases/tag/v1.0.0)
-[![المنصة](https://img.shields.io/badge/Android-8.0%2B%20(ARM64%20%7C%20ARMv7)-0EA5E9?style=for-the-badge)](https://github.com/rojbots/roj-blend/releases/latest)
-[![الرخصة](https://img.shields.io/badge/الرخصة-MIT-22C55E?style=for-the-badge)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-F97316?style=for-the-badge)](https://github.com/rojbots/roj-blend/releases/tag/v1.1.0)
+[![Platform](https://img.shields.io/badge/Android-8.0%2B%20(ARM64%20%7C%20ARMv7)-0EA5E9?style=for-the-badge)](https://github.com/rojbots/roj-blend/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
 <br />
 
-<img src="docs/media/banner.jpg" alt="ROJ Blend — عرض مشاهد Blender ثلاثية الأبعاد" width="100%" />
+<img src="docs/media/banner.jpg" alt="ROJ Blend — Native 3D Studio for Android" width="100%" />
 
 </div>
 
 ---
 
-<div dir="rtl">
+## Overview
 
-## نظرة عامة
+**ROJ Blend** (`app.roj.blend`) is a native Android 3D viewer and interactive scene studio built with a **C++17 NDK core** and **Jetpack Compose (Material 3)**. It reads native **Blender (`.blend`)** files directly on the device via a clean-room SDNA binary parser—alongside **GLB, glTF 2.0, FBX, OBJ+MTL, and STL**—with touch-first scene composition, non-destructive part editing, live UV texture painting, skeletal animation, and adaptive mobile rendering.
 
-**ROJ Blend** تطبيق Android مبنيّ من الصفر لقراءة ملفات Blender الأصلية (`.blend`) وتشغيلها بسلاسة على الهواتف الذكية المتوسطة والعالية، دون الحاجة إلى تحويل المشاريع مسبقاً إلى صيغ وسيطة مثل GLB أو FBX.
-
-يركّز التطبيق على تجربة لمس طبيعية، وإدارة ذكية لموارد المعالج والذاكرة، مع إمكانية دمج عدة نماذج في مشهد واحد والتحكم بعظامها وحركاتها وأجزائها مباشرةً من الشاشة.
-
-> **تنويه:** الإصدار الحالي **`v1.0.0`** يمثل **النسخة الأولية** للمشروع، وهو مفتوح للتحميل والتجربة والتطوير المستمر.
-
-[تحميل النسخة الأولية (ROJ-Blend-v1.0.0.apk)](https://github.com/rojbots/roj-blend/releases/tag/v1.0.0)
+**[Download ROJ Blend v1.1.0 APK](https://github.com/rojbots/roj-blend/releases/tag/v1.1.0)** · Installs directly over `v1.0.0` without uninstalling or losing user data.
 
 ---
 
-## لقطات واستعراض التطبيق
+## Showcase
 
 <p align="center">
-  <img src="docs/media/mobile-viewport.jpg" alt="تجربة العرض باللمس على هاتف Android" width="49%" />
-  <img src="docs/media/rigging-materials.jpg" alt="نظام العظام Armature والمواد PBR" width="49%" />
+  <img src="docs/media/mobile-viewport.jpg" alt="ROJ Blend Mobile 3D Viewport" width="49%" />
+  <img src="docs/media/rigging-materials.jpg" alt="ROJ Blend Armature Rigging & PBR Materials" width="49%" />
 </p>
 
 ---
 
-## المزايا الرئيسية في الإصدار 1.0.0
+## Key Features (v1.1.0)
 
-### 1. قراءة ملفات `.blend` الأصلية
-- قارئ ثنائي مخصص بلغة **C++17** يفسّر مخطط **SDNA (`DNA1`)** المدمج داخل كل ملف `.blend`، ما يتيح فتح ملفات إصدارات Blender المختلفة (2.8x و3.x و4.x و5.x).
-- فك ضغط تلقائي لصيغ **Zstandard (zstd)** و**GZip** والملفات غير المضغوطة.
-- استخراج الشبكات الحديثة والكلاسيكية، وعقد المواد (`Principled BSDF`)، والخامات المدمجة (`PackedFile`) تلقائياً.
+### 1. Native `.blend` & Multi-Format Compatibility
+- **Native `.blend` (Primary):** Clean-room C++17 SDNA (`DNA1`) parser supporting Blender 2.8x–5.x, Zstandard (`zstd`), GZip, and raw files, modern `CustomData` & legacy mesh layouts, `Principled BSDF` PBR sockets, packed & external images, Armature hierarchies, vertex weights, and classic + Blender 4.4+/5.0 Slotted Actions (`ActionChannelBag`).
+- **Multi-Format Support:** Native C/C++ loaders for **`.glb`**, **`.gltf`** (`cgltf`), **`.fbx`** (`ufbx`), **`.obj` + `.mtl`**, and **`.stl`** (Binary & ASCII).
+- **External Textures & Safe ZIP Import:** Prompts to attach an external texture ZIP archive (e.g., `Textures_*.zip`) during import with Zip-Slip & zip-bomb protection and automatic PBR map matching (`Base Color`, `Normal`, `Roughness`, `Metallic`, `AO`, `Emissive`, `Alpha`).
 
-### 2. بناء المشاهد وتعدد النماذج
-- فتح مشهد أساسي (مثل الغابة) وإضافة نماذج متعددة إليه (أسد، زرافة، شخصيات، أشجار، صخور) داخل مساحة عمل واحدة.
-- نقل كل نموذج وتدويره وتغيير حجمه أو إخفاؤه أو حذفه بشكل مستقل دون التأثير على بقية العناصر.
-- قائمة منظّمة لمجسمات المشهد مع تركيز سريع للكاميرا على أي عنصر.
+### 2. High-Fidelity Quality & Mobile PBR Engine
+- **100% Original LOD0 Geometry:** Never decimates LOD0 during import; computes area-weighted smooth vertex normals and UV tangents for crisp **Tangent-Space Normal Mapping**.
+- **Texture Quality Tiers:** `Auto`, `1K`, `2K`, `4K`, and `Original` with bilinear downsampling and mipmaps.
+- **OpenGL ES 3.0 PBR + PCF Shadows:** Cook-Torrance GGX shading, 3x3 PCF soft shadows, GPU skeletal skinning (up to 64 bones), alpha transparency pass, ACES Filmic tone mapping, dynamic resolution FBO, frustum culling, and runtime Vulkan 1.1+ capability probe.
 
-### 3. الهيكل العظمي والتحريك (Armature & Animation)
-- دعم فعلي للعظام (`Armature` / `Bone`) وأوزان الجلد (`Vertex Groups`) مع معالجة التحريك مباشرةً على بطاقة الرسوميات (**GPU Skinning**).
-- تشغيل الحركات المحفوظة في الملف (`Animation Clips`) مع الإيقاف، والإعادة، وضبط سرعة التشغيل.
-- تدوير عظام وأطراف الشخصية يدوياً من لوحة الخصائص، مع إخفاء تبويب التحريك تلقائياً للنماذج التي لا تحتوي على هيكل عظمي.
+### 3. Touch-First Camera, Zoom & Scene Studio
+- **Wide-Range Zoom (`0.05m – 400m`):** Dynamic Near/Far clip planes prevent near-plane clipping during extreme close-ups of faces, eyes, or clothing details, plus dedicated `+` / `-` zoom buttons and Double-Tap to Focus.
+- **Smart Orbit & Transform Modes:** Turntable / Trackball orbit, Scene / Selected / Custom pivot, configurable inertia, and conflict-free modes (`Orbit`, `Move XZ`, `Height Y`, `Rotate`, `Scale`).
+- **Multi-Model Composition & `.rojscene` Persistence:** Combine multiple models in one scene, duplicate/hide/delete independently, save & restore `.rojscene` projects with Auto-Save, and manage an independent **Local Asset Library**.
 
-### 4. تعديل الأجزاء والمواد
-- إظهار أو إخفاء أجزاء محددة من النموذج (مثل إخفاء المعطف أو القبعة عن الشخصية).
-- تلوين أي جزء بمفرده أو إعادته إلى لونه الأصلي.
-- تعديل لون المادة، والخشونة (`Roughness`)، والمعدنية (`Metallic`)، والشفافية (`Alpha`)، أو تطبيق خامات جاهزة (طين، بلاستيك، معدن، زجاج، ذهب).
+### 4. Hierarchy Explorer, Part Studio & UV Texture Painting
+- **Collapsible Hierarchy Tree:** Groups parts automatically (`Head`, `Hair`, `Clothing`, `Accessories`, `Body`, `Wheels`, `Exterior`, `Buildings`, `Terrain`, `Nature`) with instant search, visibility filters, Isolate, and group hide/show.
+- **Part Studio:** Dedicated editor for any selected part with RGB/HEX Color Picker, PBR material controls, and live **UV Texture Painting** (Brush, Eraser, Size, Opacity, Hardness, Undo/Redo, Reset) operating non-destructively on an editable texture copy.
 
-### 5. الأداء والجودة التكيفية للهواتف المتوسطة
-- محرك عرض **OpenGL ES 3.0 PBR** (إضاءة Cook-Torrance GGX + ظلال ناعمة 3x3 PCF + فصل تمرير الشفافية) مع فحص قدرات **Vulkan 1.1+** على الجهاز.
-- **جودة تكيفية ذكية** تخفّف الدقة الداخلية بهدوء أثناء تحريك الكاميرا أو عند ارتفاع الضغط على GPU، ثم تستعيد الدقة الكاملة تلقائياً عند السكون.
-- توليد تلقائي لمستويات التفاصيل (**LOD**) وإخفاء العناصر خارج مجال الرؤية (**Frustum Culling**) مع ضبط تلقائي لإعدادات الجهاز عند أول تشغيل.
-
----
-
-## إيماءات التحكم باللمس
-
-| الإيماءة | الوظيفة |
-| :--- | :--- |
-| **سحب بإصبع واحد** | تدوير الكاميرا حول المشهد بسلاسة |
-| **سحب بإصبع واحد (في وضع التحريك)** | تحريك النموذج المحدد أفقياً أو عمودياً |
-| **ضمّ وتباعد بإصبعين** | تكبير وتصغير المشهد |
-| **سحب بإصبعين** | تحريك موضع الكاميرا (Pan) في جميع الاتجاهات |
-| **نقرة واحدة على مجسم** | تحديد المجسم وعرض معلوماته |
-| **ضغط مطوّل على مجسم** | فتح قائمة الإجراءات السريعة (تحريك، خصائص، تركيز، إخفاء، حذف) |
+### 5. Animation Studio, Environment Studio & 10 Languages
+- **Animation Studio:** Animation clip switcher, Play/Pause/Restart, Loop toggle, Timeline scrubber, speed control, Simple (Main Limbs) vs Advanced (Full Skeleton) bone pose controls, and Reset Pose.
+- **Environment Studio:** 7 instant presets (`Studio`, `Outdoor`, `Sunset`, `Night`, `Soft Light`, `Dramatic`, `Neutral`) plus Light Intensity, Azimuth, Elevation, Exposure, and Floor Grid toggle.
+- **Settings & 10 Languages:** Simple & Advanced settings modes, **4GB–10GB target memory budget** safely bounded by Android physical RAM, built-in **GitHub Releases In-App Updater** (with SHA-256 & signing certificate verification), and full localization for **English, العربية (RTL), Español, Français, Deutsch, Português, Русский, 简体中文, 日本語, Türkçe**.
 
 ---
 
-## البنية البرمجية للمشروع
+## Sample Gallery (5 Progressive Models Included)
 
-```text
-app/src/main/
-├── assets/samples/          # 5 ملفات .blend حقيقية مدمجة للتجربة الفورية
-├── cpp/
-│   ├── core/                # مكتبة الرياضيات ثلاثية الأبعاد (Mat4, Quat, Ray, Frustum)
-│   ├── blend/               # فك الضغط (zstd/gzip) ومحلل SDNA وقارئ المشاهد
-│   ├── scene/               # إدارة المشاهد المتعددة ونظام التحريك العظمي
-│   ├── perf/                # توليد LOD ونظام الجودة التكيفية
-│   ├── render/              # محرك العرض PBR والظلال وفحص Vulkan
-│   └── jni/                 # جسر الربط مع Kotlin
-└── java/app/blendcraft/studio/
-    ├── nativebridge/        # واجهة الربط الآمنة مع libblendcraft.so
-    ├── touch/               # نظام إيماءات اللمس الخالي من التعارض
-    ├── viewport/            # سطح العرض ثلاثي الأبعاد
-    ├── settings/            # اكتشاف فئة الجهاز وحفظ الإعدادات
-    └── ui/                  # واجهات Jetpack Compose (Material 3 · RTL · داكن/فاتح)
-```
+| # | Sample File | Tier | Highlights | License |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | `01_lowpoly_island.blend` | Simple | Tropical island, lighthouse, palm tree & translucent sea (332 Δ) | MIT (Original ROJ) |
+| 2 | `02_rigged_fox.blend` | Medium | 7-bone rigged fox, packed texture, `Fox_Trot` & `Fox_Alert` clips (3,188 Δ) | MIT (Original ROJ) |
+| 3 | `03_sport_coupe_car.blend` | High | Sport coupe with metallic paint, tinted glass, 22 toggleable parts (1,032 Δ) | MIT (Original ROJ) |
+| 4 | `04_anime_heroine.blend` | Detailed | 10-bone rigged anime character, clothing hierarchy & UV paintable (3,640 Δ) | MIT (Original ROJ) |
+| 5 | `05_modern_city_block.blend` | Ultra | 40-part modern city district with glass towers, plaza & fountain (5,264 Δ) | MIT (Original ROJ) |
 
 ---
 
-## القيود المعروفة في النسخة الأولية
+## Build from Source
 
-- **المعدّلات غير المطبّقة وGeometry Nodes:** يُنصح بتطبيق المعدّلات (`Apply Modifiers`) وتحويل المنحنيات إلى شبكات داخل Blender قبل نقل الملف إلى الهاتف.
-- **الخامات الخارجية:** لعرض الصور والملصقات داخل التطبيق، يجب دمجها في ملف `.blend` عبر `File → External Data → Pack Resources`.
-- **حركات Blender 5.0 (Slotted Actions):** يدعم الإصدار 1.0.0 قراءة رأس Blender 5.0 والحركات الكلاسيكية (`Action.curves`)، بينما يُخطط لإضافة دعم `ActionChannelBag` وخلفية Vulkan الكاملة في تحديثات قادمة.
-
----
-
-## البناء من الشيفرة المصدرية
-
-يتطلب البناء توفر **JDK 17** و**Android SDK 34** و**Android NDK 26.3.11579264** و**CMake 3.22.1**:
+Requires **JDK 17**, **Android SDK 34**, **Android NDK 26.3.11579264**, and **CMake 3.22.1**:
 
 ```bash
 git clone https://github.com/rojbots/roj-blend.git
@@ -123,10 +85,9 @@ gradle assembleRelease
 
 ---
 
-## التوثيق الإضافي
+## Documentation
 
-- [التقرير الهندسي والمعماري](docs/TECHNICAL_REPORT.md)
-- [سجل التغييرات](docs/CHANGELOG.md)
-- [نتائج الاختبارات](docs/TEST_RESULTS.md)
-
-</div>
+- [Format Compatibility Matrix](docs/FORMAT_COMPATIBILITY.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Test Results](docs/TEST_RESULTS.md)
+- [Third-Party Notices & Licenses](NOTICE)
