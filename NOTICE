@@ -1,0 +1,17 @@
+ROJ Blend
+Copyright (c) 2026 ROJ (rojbots)
+
+This product is licensed under the MIT License (see LICENSE).
+No GPL-licensed Blender source code is copied or linked in this project; the native .blend parser is an independent clean-room C++17 SDNA reader.
+
+Third-Party Components & Licenses:
+- Zstandard (zstd) 1.5.6 — BSD-3-Clause / GPLv2 Dual License (used under BSD-3-Clause)
+  https://github.com/facebook/zstd
+- ufbx — MIT / Public Domain (Unlicense)
+  https://github.com/ufbx/ufbx
+- cgltf — MIT License
+  https://github.com/jkuhlmann/cgltf
+- stb_image & stb_image_write — MIT / Public Domain
+  https://github.com/nothings/stb
+- AndroidX & Jetpack Compose — Apache License 2.0
+  https://developer.android.com/jetpack
